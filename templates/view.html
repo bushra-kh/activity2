@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}All Students{% endblock %}
+
+{% block content %}
+<div>
+  <h4>All Students</h4>
+  {% if students %}
+    <table class="table table-sm">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+          <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.department }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No students yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
